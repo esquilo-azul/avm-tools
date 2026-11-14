@@ -7,6 +7,7 @@ module Avm
         class Update
           runner_with :help, :include_exclude do
             desc 'Update local project.'
+            bool_opt '-s', '--subs', 'Update the subs.'
           end
 
           # @return [String]
@@ -24,6 +25,7 @@ module Avm
           # @return [Avm::Sources::Update::Selection]
           def selection
             ::Avm::Sources::Update::Selection.new.includes(include).excludes(exclude)
+              .subs(parsed.subs?)
           end
         end
       end
