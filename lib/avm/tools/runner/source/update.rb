@@ -11,7 +11,14 @@ module Avm
 
           def run
             infov 'Path', runner_context.call(:subject).path
-            runner_context.call(:subject).update
+            runner_context.call(:subject).update(selection)
+          end
+
+          private
+
+          # @return [Avm::Sources::Update::Selection]
+          def selection
+            ::Avm::Sources::Update::Selection.new
           end
         end
       end
